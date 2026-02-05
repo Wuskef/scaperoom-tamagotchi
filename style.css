@@ -1,0 +1,226 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  /* Fondo degradado pastel: rosa, lila y azul clarito */
+  background: linear-gradient(135deg, #ffc1cc, #d6c2f0, #a8e6cf);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+#game-container {
+  width: 90%;
+  max-width: 500px;
+  background: #fff9fb; /* blanco rosado muy suave */
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Inputs dentro de cada pantalla */
+.screen input {
+  margin-top: 15px;
+}
+
+/* Pantallas ocultas y activas */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Botones con colores pastel */
+.btn {
+  padding: 10px 25px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #fbb1c1; /* rosa pastel */
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  background: #f68fa1; /* rosa más intenso al pasar el cursor */
+  transform: scale(1.05);
+}
+
+/* Inputs de texto */
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid #d8bfd8; /* lila suave */
+  margin-top: 10px;
+  width: 80%;
+  background-color: #f7f0ff; /* lila muy claro */
+}
+
+/* Feedback de respuestas */
+.feedback {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #f066a3; /* rosa pastel */
+}
+
+/* Pantalla final Tamagotchi */
+#tamagotchi {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #c8f3e8; /* verde agua pastel */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+#tamagotchi {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #c8f3e8; /* verde agua pastel */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#pet {
+  font-size: 60px;
+  transition: transform 0.3s;
+}
+
+#pet-face {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.love-bar-container {
+  width: 80%;
+  height: 20px;
+  background: #e0d4f7; /* lila pastel */
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+#love-bar {
+  width: 50%;
+  height: 100%;
+  background: #fbb1c1; /* rosa pastel */
+  border-radius: 10px;
+  transition: width 0.5s;
+}
+
+
+#pet-canvas {
+  border-radius: 50%;
+  background: #fff;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Animación de comer */
+@keyframes eating {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Animación de dormir */
+@keyframes sleeping {
+  0% { transform: rotate(0deg); opacity: 1; }
+  50% { transform: rotate(5deg); opacity: 0.8; }
+  100% { transform: rotate(0deg); opacity: 1; }
+}
+
+/* Comida o corazoncitos flotando */
+.floating {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 1s forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.2); }
+}
+
+
+/* Títulos pantalla final */
+.final-title {
+  font-size: 2rem;
+  color: #ff3366;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.final-subtitle {
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Contenedor mascota + stats */
+.pet-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+#pet-canvas {
+  max-width: 90vw;
+  width: 300px;
+  height: auto;
+  border: 2px solid #ccc;
+  border-radius: 15px;
+  background-color: #f8f8f8;
+}
+
+/* Stats */
+.stats p {
+  margin: 4px 0;
+  font-size: 1rem;
+}
+
+/* Botones */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.actions .btn {
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Responsive móvil */
+@media (max-width: 500px) {
+  .final-title {
+    font-size: 1.5rem;
+  }
+  .final-subtitle {
+    font-size: 1rem;
+  }
+  .stats p {
+    font-size: 0.9rem;
+  }
+  .actions .btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
